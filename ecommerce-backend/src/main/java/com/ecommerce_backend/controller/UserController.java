@@ -2,6 +2,7 @@ package com.ecommerce_backend.controller;
 
 import com.ecommerce_backend.Exception.UserNotFoundException;
 import com.ecommerce_backend.entity.User;
+import com.ecommerce_backend.model.UserModel;
 import com.ecommerce_backend.model.UserRegister;
 import com.ecommerce_backend.service.UserService;
 import org.springframework.http.HttpStatus;
@@ -22,14 +23,14 @@ public class UserController {
     }
 
     @GetMapping("/email")
-    public ResponseEntity<User> getUserByEmail(@RequestParam String email){
+    public ResponseEntity<UserModel> getUserByEmail(@RequestParam String email){
         return ResponseEntity.ok(userService.findUserByEmail(email));
     }
 
     //findByUsername(String username)
 
     @GetMapping("/userName")
-    public ResponseEntity<User> getUserByUsername(@RequestParam String userName){
+    public ResponseEntity<UserModel> getUserByUsername(@RequestParam String userName){
         return ResponseEntity.ok(userService.findUserByUserName(userName));
     }
 

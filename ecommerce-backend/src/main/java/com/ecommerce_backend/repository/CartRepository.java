@@ -19,6 +19,8 @@ public interface CartRepository extends JpaRepository<Cart, Long> {
     @Query("SELECT c FROM Cart c WHERE c.user.id = :userId")
     Cart findByUserId(@Param("userId") Long userId);
 
+    Cart findByUserUsername(String userName);
+
 //    "SELECT c FROM Cart c JOIN c.cartItems ci WHERE ci.id = :cartItemId"
     @Query("SELECT c FROM Cart c JOIN CartItem ci ON ci.cart.id = c.id where c.id =:cartItemCartId" )
     Cart findCartByCartItemCartId(@Param("cartItemCartId")Long cartItemCartId);

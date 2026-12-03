@@ -61,4 +61,8 @@ public class ProductService {
     public @Nullable List<Product> getAllProducts() {
         return productRepository.findAll();
     }
+
+    public void saveAllProducts(List<Product> productList) {
+        productRepository.saveAll(productList);
+    }
 }

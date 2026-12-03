@@ -4,15 +4,10 @@ import com.ecommerce_backend.Exception.UserNotFoundException;
 import com.ecommerce_backend.entity.User;
 import com.ecommerce_backend.mapper.UserMapper;
 import com.ecommerce_backend.model.UserModel;
-import com.ecommerce_backend.model.UserRegister;
 import com.ecommerce_backend.repository.UserRepository;
-import org.jspecify.annotations.Nullable;
-import org.mapstruct.factory.Mappers;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
-
-import java.time.LocalDateTime;
 
 @Service
 public class UserService {
@@ -39,6 +34,13 @@ public class UserService {
             throw new UserNotFoundException(userName);
         }
         return userMapper.toDto(userRepository.findByUsername(userName));
+    }
+
+    public User findByUserid(Long userId) {
+        if(ObjectUtils.isEmpty(userId)){
+            throw new UserNotFoundException("" +userId);
+        }
+        return userRepository.findById(userId).get();
     }
 
 

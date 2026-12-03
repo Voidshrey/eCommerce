@@ -60,4 +60,10 @@ public class CartController {
         cartService.deleteItemByProductId(userId, productId, httpServletRequest);
         return ResponseEntity.ok("Deleted Successfully!!!");
     }
+
+    @DeleteMapping("")
+    public ResponseEntity<String> deleteCart(@RequestParam Long cartId) {
+        cartService.removeCart(cartId);
+        return ResponseEntity.ok("Deleted successfully!!");
+    }
 }

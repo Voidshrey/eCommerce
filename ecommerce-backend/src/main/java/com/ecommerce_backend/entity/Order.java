@@ -1,6 +1,8 @@
 package com.ecommerce_backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -8,6 +10,10 @@ import java.util.List;
 
 @Entity
 @Table(name = "orders")
+@Builder
+@Data
+@NoArgsConstructor  // Required by JPA/Hibernate when querying orders
+@AllArgsConstructor
 public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,16 +30,10 @@ public class Order {
 
     private String status;
 
+    @Builder.Default
     private LocalDateTime orderDate = LocalDateTime.now();
+
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OderItem> oderItems;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 }

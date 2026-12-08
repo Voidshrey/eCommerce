@@ -1,5 +1,6 @@
 package com.ecommerce_backend.entity;
 
+import com.ecommerce_backend.constants.OrderStatus;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
@@ -28,12 +29,14 @@ public class Order {
     @JoinColumn(name = "user_id", nullable = false)
     private User userId;
 
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    private OrderStatus status = OrderStatus.CONFIRMED;
 
     @Builder.Default
     private LocalDateTime orderDate = LocalDateTime.now();
 
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<OderItem> oderItems;
+    private List<OrderItem> orderItems;
 }

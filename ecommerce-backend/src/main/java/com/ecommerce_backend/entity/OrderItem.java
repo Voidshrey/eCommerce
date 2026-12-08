@@ -16,7 +16,7 @@ import java.util.Objects;
 @ToString
 @NoArgsConstructor  // Required by JPA/Hibernate when querying orders
 @AllArgsConstructor
-public class OderItem {
+public class OrderItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OrdersModel {
-    private Long id;
+    private Long orderId;
     private Long userId;
     private BigDecimal totalAmount;
     private String status;

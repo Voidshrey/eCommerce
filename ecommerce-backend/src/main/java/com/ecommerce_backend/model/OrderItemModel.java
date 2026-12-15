@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OrderItemModel {
-    private Long id;
+    private Long orderItemId;
     private Long productId;
     private String productName;
     private BigDecimal price;

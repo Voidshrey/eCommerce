@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { productService } from "../api/productService";
+import { useEffect, useState } from "react";
+import { productService } from "../../api/productService";
 import {
   AppBar,
   Toolbar,
@@ -9,17 +9,13 @@ import {
   IconButton,
   Badge,
   Tooltip,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
 } from "@mui/material";
-import AdminDashboard from "./AdminDashboard";
+import AdminDashboard from "../admin/AdminDashboard";
 import LogoutIcon from "@mui/icons-material/Logout";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 
-import { useCart } from "../context/CartProvider";
-import { useUser } from "../context/UserProvider";
+import { useCart } from "../../context/CartProvider";
+import { useUser } from "../../context/UserProvider";
 
 export default function NavBar({
   onSearchResults,

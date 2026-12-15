@@ -12,8 +12,8 @@ import SnackbarContent from "@mui/material/SnackbarContent";
 import { useState } from "react";
 import SignUpModal from "./SignUpModal";
 import { useNavigate } from "react-router-dom";
-import { useUser } from "../context/UserProvider";
-import { useCart } from "../context/CartProvider";
+import { useUser } from "../../context/UserProvider";
+import { useCart } from "../../context/CartProvider";
 
 function LoginModal() {
   const [loginUserName, setLoginUserName] = useState("");

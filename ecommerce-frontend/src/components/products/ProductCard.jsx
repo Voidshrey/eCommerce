@@ -1,6 +1,6 @@
-import { useCart } from "../context/CartProvider";
-import { useUser } from "../context/UserProvider";
-import AdminDashboard from "./AdminDashboard";
+import { useCart } from "../../context/CartProvider";
+import { useUser } from "../../context/UserProvider";
+import AdminDashboard from "../admin/AdminDashboard";
 import { useState } from "react";
 import { Box } from "@mui/material";
 

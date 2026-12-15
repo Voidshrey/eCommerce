@@ -1,6 +1,6 @@
 import { Box, Typography, TextField, Button } from "@mui/material";
 import React, { useState, useEffect } from "react";
-import { productService } from "../api/productService";
+import { productService } from "../../api/productService";
 
 const AdminProductForm = ({ onSuccess, onCancel, initialData }) => {
   const [productName, setProductName] = useState("");

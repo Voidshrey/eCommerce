@@ -11,7 +11,8 @@ import {
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
-import { useCart } from "../context/CartProvider";
+import { useCart } from "../../context/CartProvider";
+import { useNavigate } from "react-router-dom";
 
 function CartDrawer() {
   const {
@@ -22,6 +23,13 @@ function CartDrawer() {
     handleDecreaseQuantity,
     addToCart: handleAddToCart,
   } = useCart();
+
+  const navigate = useNavigate();
+
+  const handleCartCheckout = () => {
+    toggleCart(false)();
+    navigate("/checkout");
+  };
 
   return (
     <Drawer anchor="right" open={isCartOpen} onClose={toggleCart(false)}>
@@ -126,6 +134,7 @@ function CartDrawer() {
             fullWidth
             size="large"
             disabled={cartItems.length === 0}
+            onClick={() => handleCartCheckout()}
           >
             Proceed to Checkout
           </Button>

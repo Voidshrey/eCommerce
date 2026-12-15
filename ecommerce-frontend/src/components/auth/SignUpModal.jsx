@@ -13,7 +13,7 @@ import {
   DialogActions,
 } from "@mui/material";
 import { useState } from "react";
-import { authService } from "../api/AuthService";
+import { authService } from "../../api/AuthService";
 
 function SignUpModal({ handleCloseSignup, open }) {
   const [userName, setUserName] = useState("");

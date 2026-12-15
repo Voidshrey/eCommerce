@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import NavBar from "./Navbar";
-import { productService } from "../api/productService";
+import NavBar from "../layout/Navbar";
+import { productService } from "../../api/productService";
 import ProductCard from "./ProductCard";
-import CartDrawer from "./CartDrawer";
+import CartDrawer from "../cart/CartDrawer";
 
 export default function ProductList() {
   const [products, setProducts] = useState([]);

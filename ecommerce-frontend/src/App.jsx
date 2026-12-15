@@ -1,8 +1,9 @@
-import LoginModal from "./components/LoginModal";
+import LoginModal from "./components/auth/LoginModal";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import ProtectedRoute from "./components/ProtectedRoute";
-import ProductList from "./components/ProductList";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import ProductList from "./components/products/ProductList";
 import { CartProvider } from "./context/CartProvider";
+import CheckOut from "./components/cart/CheckOut";
 import { UserProvider } from "./context/UserProvider";
 
 export default function App() {
@@ -13,6 +14,14 @@ export default function App() {
           <CartProvider>
             <Routes>
               <Route path="/login" element={<LoginModal />} />
+              <Route
+                path="/checkout"
+                element={
+                  <ProtectedRoute>
+                    <CheckOut />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/products"
                 element={

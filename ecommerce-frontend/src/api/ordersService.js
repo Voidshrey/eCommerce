@@ -7,4 +7,8 @@ export const orderService = {
     });
     return response;
   },
+  myOrders: async () => {
+    const response = await axiosClient.post(`/orders/my-orders`);
+    return response;
+  },
 };

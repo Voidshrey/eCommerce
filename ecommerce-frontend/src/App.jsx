@@ -5,6 +5,7 @@ import ProductList from "./components/products/ProductList";
 import { CartProvider } from "./context/CartProvider";
 import CheckOut from "./components/cart/CheckOut";
 import { UserProvider } from "./context/UserProvider";
+import { OrdersPage } from "./components/orders/OrdersPage";
 
 export default function App() {
   return (
@@ -19,6 +20,14 @@ export default function App() {
                 element={
                   <ProtectedRoute>
                     <CheckOut />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/orders"
+                element={
+                  <ProtectedRoute>
+                    <OrdersPage />
                   </ProtectedRoute>
                 }
               />

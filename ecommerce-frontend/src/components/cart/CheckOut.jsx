@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   Container,
   Grid,
@@ -39,7 +39,7 @@ export default function CheckOut() {
 
   const handleCartCheckout = async (e) => {
     e.preventDefault();
-    if (shippingAddress.trim() === "") {
+    if (!shippingAddress) {
       setSnackBar({
         open: true,
         message: "Please enter a shipping address.",
@@ -48,7 +48,8 @@ export default function CheckOut() {
       return;
     }
     try {
-      const response = await orderService.orderCheckout(shippingAddress);
+      const address = `${shippingAddress.fullName}, ${shippingAddress.address}, ${shippingAddress.city}, ${shippingAddress.pincode}, ${shippingAddress.phone}`;
+      const response = await orderService.orderCheckout(address);
       if (response.status === 200) {
         setSnackBar({
           open: true,
@@ -58,7 +59,7 @@ export default function CheckOut() {
         setCartItems([]);
         setTimeout(() => {
           // I need to take user to order summary page after order is placed successfully. For now, I am taking user to products page.
-          navigate("/products");
+          navigate("/orders");
         }, 1500);
       }
     } catch (error) {
